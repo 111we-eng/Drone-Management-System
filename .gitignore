@@ -1,0 +1,27 @@
+# ===== Maven (不分离版本 + 分离版本后端) =====
+target/
+*.jar
+*.war
+
+# ===== Node (分离版本前端) =====
+node_modules/
+dist/
+
+# ===== IDE =====
+.idea/
+*.iml
+.vscode/
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Logs =====
+*.log
+
+# ===== Portable tools (不在 Git 中追踪) =====
+**/nodejs/
+**/git/
+
+# ===== Data =====
+**/data/

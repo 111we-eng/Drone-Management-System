@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout (title=~{::title}, content=~{::#content})">
+<head>
+    <meta charset="UTF-8">
+    <title>无人机详情</title>
+</head>
+<body>
+    <div id="content" th:fragment="content">
+        <div class="row">
+            <div class="col-md-12">
+                <h1>无人机详情</h1>
+                <a th:href="@{/drone/list}" class="btn btn-default">返回列表</a>
+                <a th:href="@{/drone/edit/{id}(id=${drone.id})}" class="btn btn-warning">编辑</a>
+            </div>
+        </div>
+
+        <div class="row" style="margin-top: 20px;">
+            <div class="col-md-12">
+                <table class="table table-bordered">
+                    <tr>
+                        <th width="20%">ID</th>
+                        <td th:text="${drone.id}"></td>
+                    </tr>
+                    <tr>
+                        <th>型号</th>
+                        <td th:text="${drone.model}"></td>
+                    </tr>
+                    <tr>
+                        <th>名称</th>
+                        <td th:text="${drone.name}"></td>
+                    </tr>
+                    <tr>
+                        <th>厂商</th>
+                        <td th:text="${drone.manufacturer}"></td>
+                    </tr>
+                    <tr>
+                        <th>重量</th>
+                        <td th:text="${drone.weight} + ' kg'"></td>
+                    </tr>
+                    <tr>
+                        <th>最大速度</th>
+                        <td th:text="${drone.maxSpeed} + ' km/h'"></td>
+                    </tr>
+                    <tr>
+                        <th>最大高度</th>
+                        <td th:text="${drone.maxAltitude} + ' m'"></td>
+                    </tr>
+                    <tr>
+                        <th>飞行范围</th>
+                        <td th:text="${drone.flightRange} + ' km'"></td>
+                    </tr>
+                    <tr>
+                        <th>最大飞行时间</th>
+                        <td th:text="${drone.maxFlightTime} + ' min'"></td>
+                    </tr>
+                    <tr>
+                        <th>推进系统</th>
+                        <td th:text="${drone.propulsionSystem}"></td>
+                    </tr>
+                    <tr>
+                        <th>控制系统</th>
+                        <td th:text="${drone.controlSystem}"></td>
+                    </tr>
+                    <tr>
+                        <th>通信协议</th>
+                        <td th:text="${drone.communicationProtocol}"></td>
+                    </tr>
+                    <tr>
+                        <th>状态</th>
+                        <td>
+                            <span class="label" th:classappend="${drone.status == '正常'} ? 'label-success' : 'label-warning'"
+                                  th:text="${drone.status}"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>描述</th>
+                        <td th:text="${drone.description}"></td>
+                    </tr>
+                    <tr>
+                        <th>创建时间</th>
+                        <td th:text="${#temporals.format(drone.createTime, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                    </tr>
+                    <tr>
+                        <th>更新时间</th>
+                        <td th:text="${#temporals.format(drone.updateTime, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

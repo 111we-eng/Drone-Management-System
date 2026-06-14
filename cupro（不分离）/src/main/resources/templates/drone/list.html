@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout (title=~{::title}, content=~{::#content})">
+<head>
+    <meta charset="UTF-8">
+    <title>无人机列表</title>
+</head>
+<body>
+    <div id="content" th:fragment="content">
+        <div class="row">
+            <div class="col-md-12">
+                <h1>无人机列表</h1>
+            </div>
+        </div>
+
+        <div class="row" style="margin-bottom: 20px;">
+            <div class="col-md-6">
+                <form th:action="@{/drone/list}" method="get" class="form-inline">
+                    <div class="form-group">
+                        <input type="text" class="form-control" name="keyword" placeholder="搜索无人机..."
+                               th:value="${keyword}">
+                    </div>
+                    <button type="submit" class="btn btn-default">搜索</button>
+                </form>
+            </div>
+            <div class="col-md-6 text-right">
+                <a th:href="@{/drone/generate}" class="btn btn-success">AI生成无人机</a>
+                <a th:href="@{/drone/add}" class="btn btn-primary">添加无人机</a>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>型号</th>
+                        <th>名称</th>
+                        <th>厂商</th>
+                        <th>重量(kg)</th>
+                        <th>最大速度(km/h)</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="drone : ${drones}">
+                        <td th:text="${drone.id}"></td>
+                        <td th:text="${drone.model}"></td>
+                        <td th:text="${drone.name}"></td>
+                        <td th:text="${drone.manufacturer}"></td>
+                        <td th:text="${drone.weight}"></td>
+                        <td th:text="${drone.maxSpeed}"></td>
+                        <td>
+                            <span class="label" th:classappend="${drone.status == '正常'} ? 'label-success' : 'label-warning'"
+                                  th:text="${drone.status}"></span>
+                        </td>
+                        <td>
+                            <a th:href="@{/drone/detail/{id}(id=${drone.id})}" class="btn btn-xs btn-info">详情</a>
+                            <a th:href="@{/drone/edit/{id}(id=${drone.id})}" class="btn btn-xs btn-warning">编辑</a>
+                            <a href="javascript:void(0)" class="btn btn-xs btn-danger"
+                               onclick="if(confirm('确定要删除吗?')){var f=document.createElement('form');f.method='post';f.action='/drone/delete/'+this.getAttribute('data-id');document.body.appendChild(f);f.submit();}"
+                               th:attr="data-id=${drone.id}">删除</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(drones)}">
+                        <td colspan="8" class="text-center">暂无数据</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
